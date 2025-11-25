@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Welcome to Ejs</h1>
+
+
+    <form action="/insertData" , method="post">
+        <input type="number" name="id" placeholder="Enter Id">
+        name <input type="text" name="name" placeholder="Enter Name">
+        <input type="submit">
+    </form>
+
+
+    <table border="1">
+        <tr>
+            <th>id</th>
+            <th>name</th>
+            <th>delete/Edit</th>
+        </tr>
+        <% student.map((el,i)=>{ %>
+            <tr>
+                <td>
+                    <%= el.id%>
+                </td>
+                <td>
+                    <%= el.name%>
+                </td>
+                <td>
+                    <a href="/delete?id=<%= el.id %>">Delete</a>
+                    <a href="/edit?id=<%= el.id %>">edit</a>
+                </td>
+            </tr>
+            <%})%>
+    </table>
+</body>
+
+</html>
